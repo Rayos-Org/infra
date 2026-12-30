@@ -86,8 +86,8 @@ After ~60 seconds you'll see:
   Redis       →  redis://localhost:6379
   Soroban RPC →  https://soroban-testnet.stellar.org (testnet)
 
-  Factory Contract  →  CCCAMWJOF7IYTVCU7SR6HFTNH5XRMDMWPYN464NY5BCKUPMUM64RZ5CH
-  Policy Contract   →  CCDM3O2SXX3E24MCWLRK5YBVQHJCA4OQKJFF6KWCK6FHZS65DGMT6DOY
+  Factory Contract  →  CCO7K4BCHDU2U2VBTHA3WWICUAWWO76SNJMFSVFT2GDRWOZ2RRIMATH7
+  Policy Contract   →  CBF5XN5B6TZ4ZKWGOAZZMA3SZDE3BAY6Z35VZCMYG75XZ7DZ4XK36JYA
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -149,19 +149,19 @@ See **[docs/repo-wiring.md](./docs/repo-wiring.md)** for the complete wiring gui
                ▼                   ▼                    ▼
     ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
     │  web-dashboard   │  │   mobile-app      │  │   demo-app       │
-    │  Next.js·Vercel  │  │  Expo · EAS       │  │ Next.js · Vercel │
+    │  Next.js·Vercel  │  │  Alpha · Frozen   │  │ Next.js · Vercel │
     └──────────────────┘  └──────────────────┘  └──────────────────┘
 ```
 
 ---
 
-## Deployed Testnet Contracts
+## Deployed Testnet Contracts (v2.1)
 
 | Contract | Address |
 |---|---|
-| Factory | `CCCAMWJOF7IYTVCU7SR6HFTNH5XRMDMWPYN464NY5BCKUPMUM64RZ5CH` |
-| Policy | `CCDM3O2SXX3E24MCWLRK5YBVQHJCA4OQKJFF6KWCK6FHZS65DGMT6DOY` |
-| Wallet WASM Hash | `8c2e77ad251a8e32590280c95627fd24864f1ff1917d781e44510f450445d7c6` |
+| Factory | `CCO7K4BCHDU2U2VBTHA3WWICUAWWO76SNJMFSVFT2GDRWOZ2RRIMATH7` |
+| Policy | `CBF5XN5B6TZ4ZKWGOAZZMA3SZDE3BAY6Z35VZCMYG75XZ7DZ4XK36JYA` |
+| Wallet WASM Hash | `025cbeb61a58a412866c2b526f298c7a77bcac2a80347878badc3aa14aed7d93` |
 
 Live relay-backend API: **https://rayos-relay-backend.onrender.com/api**  
 Swagger Docs: **https://rayos-relay-backend.onrender.com/api/docs**
