@@ -1,4 +1,4 @@
-name: Expo Build (Reusable)
+name: "CD (Reusable) · Expo EAS Build"
 on:
   workflow_call:
     inputs:
@@ -11,6 +11,7 @@ on:
 
 jobs:
   eas-build:
+    name: Trigger EAS Build (${{ inputs.profile }})
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +25,6 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 11
       - run: pnpm install --frozen-lockfile
       - run: eas build --profile ${{ inputs.profile }} --platform all --non-interactive --no-wait
-

@@ -1,4 +1,4 @@
-name: Deploy (Reusable)
+name: "CD (Reusable) · Render & Vercel Deployment"
 on:
   workflow_call:
     inputs:
@@ -20,10 +20,11 @@ on:
 
 jobs:
   deploy:
+    name: Deploy ${{ inputs.service }} (${{ inputs.environment }})
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Check mainnet gate
         if: inputs.environment == 'mainnet'
         run: |
@@ -39,7 +40,7 @@ jobs:
             echo "RENDER_DEPLOY_HOOK is not set."
             exit 1
           fi
-          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
+          curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
 
       - name: Deploy to Vercel
         if: inputs.service == 'web-dashboard' || inputs.service == 'demo-app'
@@ -49,4 +50,3 @@ jobs:
           vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
           vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
           vercel-args: ${{ (inputs.environment == 'mainnet' || inputs.environment == 'testnet-staging') && '--prod' || '' }}
-

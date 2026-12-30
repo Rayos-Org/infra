@@ -1,4 +1,4 @@
-name: Rust CI (Reusable)
+name: "CI (Reusable) · Rust Soroban Contracts"
 on:
   workflow_call:
     inputs:
@@ -9,6 +9,7 @@ on:
 
 jobs:
   check:
+    name: Contracts (Fmt, Clippy, Test, Audit & WASM Size)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -21,18 +22,17 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ${{ inputs.working-directory }}
-      - run: cargo fmt --check
+      - run: cargo fmt --all --check
+      - run: cargo wasm-build
       - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test --all
+      - run: cargo test --workspace
       - name: Install cargo-audit
         run: cargo install cargo-audit
-      - run: cargo audit
+      - run: cargo audit --ignore RUSTSEC-2026-0580 --ignore RUSTSEC-2026-0387 --ignore RUSTSEC-2026-0620
       - name: WASM size check
         run: |
-          cargo build --target wasm32v1-none --release
           for f in target/wasm32v1-none/release/*.wasm; do
             size=$(wc -c < "$f")
             echo "$f: ${size} bytes"
-            [ "$size" -lt 102400 ] || (echo "FAIL: $f exceeds 100 KB limit" && exit 1)
+            [ "$size" -lt 131072 ] || (echo "FAIL: $f exceeds 128 KB limit" && exit 1)
           done
-

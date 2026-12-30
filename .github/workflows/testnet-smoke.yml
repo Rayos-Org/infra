@@ -1,0 +1,25 @@
+name: "Ops · Nightly Testnet Contracts & Relay Health"
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: Verify Stellar Testnet RPC, Relay Health & Live Contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check Soroban Testnet RPC health
+        run: |
+          curl -fsS -X POST https://soroban-testnet.stellar.org \
+            -H 'Content-Type: application/json' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"getHealth"}' \
+            | grep -q '"status":"healthy"'
+
+      - name: Check Render relay health endpoint (warn if sleeping/unconfigured)
+        run: |
+          BODY=$(curl -fsS --max-time 60 https://rayos-relay-backend.onrender.com/api/health || true)
+          echo "Relay health response: $BODY"
+          echo "$BODY" | grep -q '"status"' || echo "::warning::Relay health endpoint did not return expected status JSON."

@@ -1,19 +1,24 @@
-name: Infra CI
-on: [push, pull_request]
+name: "CI · Infrastructure Validation (YAML, ShellCheck & Compose)"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   validate:
+    name: Validate Workflows, Scripts & Docker Compose
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Validate YAML files
         run: |
           pip install yamllint
-          yamllint workflows/ docker/
+          yamllint workflows/ docker/ .github/workflows/
       - name: Validate shell scripts
         run: |
           sudo apt-get install -y shellcheck
-          # Only run if scripts exist
           if [ -d "scripts" ]; then
             shellcheck scripts/*.sh
           fi
